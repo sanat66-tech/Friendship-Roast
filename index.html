@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090713">
+
+<title>Do You Deserve My Friendship? ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ff5fa2;
+    --purple: #9b7bff;
+    --cyan: #73e5ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: #090713;
+    color: #fffaff;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100svh;
+    background:
+        radial-gradient(ellipse at 15% 15%, #35205c 0, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #42183f 0, transparent 40%),
+        #090713;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.aurora {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    max-width: 650px;
+    max-height: 650px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .18;
+    pointer-events: none;
+    animation: drift 13s ease-in-out infinite alternate;
+    background: #8b43ff;
+    top: -22%;
+    left: -12%;
+}
+
+.aurora.two {
+    background: #ff438f;
+    top: auto;
+    left: auto;
+    right: -15%;
+    bottom: -30%;
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(12vw, 10vh) scale(1.2);
+    }
+}
+
+/* Floating particles */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floaty {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+@keyframes floatUp {
+    10% { opacity: .75; }
+    90% { opacity: .55; }
+    100% {
+        transform: translate3d(var(--drift), -115vh, 0) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* Header */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.brand {
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 25px #ff5fa255;
+}
+
+.sound {
+    border: 1px solid #ffffff26;
+    background: #ffffff0c;
+    color: #eee;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font: 600 12px 'DM Sans';
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+}
+
+/* Main layout */
+
+main {
+    position: relative;
+    z-index: 2;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 90px 20px 35px;
+}
+
+.screen {
+    width: min(760px, 100%);
+    text-align: center;
+    display: none;
+    animation: screenIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(.98);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ffffff20;
+    background: #ffffff0b;
+    padding: 8px 13px;
+    border-radius: 999px;
+    color: #d9caff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    backdrop-filter: blur(12px);
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff6ba9;
+    box-shadow: 0 0 12px #ff6ba9;
+}
+
+h1 {
+    font: 700 clamp(38px, 7.4vw, 76px)/1.03 'Space Grotesk';
+    letter-spacing: -.065em;
+    margin: 0 auto 20px;
+    max-width: 850px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #fff 5%, #ffc2df 42%, #b9a5ff 78%, #85eaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card {
+    position: relative;
+    isolation: isolate;
+    margin: 30px auto 0;
+    padding: clamp(25px, 5vw, 42px);
+    border: 1px solid #ffffff20;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #ffffff13, #ffffff06);
+    box-shadow: 0 25px 90px #0007, inset 0 1px #ffffff18;
+    backdrop-filter: blur(20px);
+    max-width: 680px;
+}
+
+.question {
+    font: 600 clamp(21px, 3.7vw, 32px)/1.25 'Space Grotesk';
+    letter-spacing: -.04em;
+    margin: 0 auto 28px;
+    max-width: 550px;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    min-height: 75px;
+    position: relative;
+}
+
+.btn {
+    border: 0;
+    border-radius: 15px;
+    padding: 16px 25px;
+    min-width: 130px;
+    font: 800 14px 'DM Sans';
+    letter-spacing: .04em;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s, filter .2s, box-shadow .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+.primary {
+    color: #1b0c22;
+    background: linear-gradient(110deg, #ff91c4, #c5a5ff);
+    box-shadow: 0 8px 28px #d46bb766;
+}
+
+.secondary {
+    color: #1b0c22;
+    background: linear-gradient(110deg, #85eaff, #a88bff);
+    box-shadow: 0 8px 28px #85eaff55;
+}
+
+/* Third-screen escape area */
+
+.option-buttons {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: 175px;
+    margin: auto;
+    display: block;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.option-buttons .btn {
+    position: absolute;
+    max-width: calc(100% - 16px);
+    white-space: normal;
+}
+
+#likeButton {
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+#no3 {
+    left: 50%;
+    top: 95px;
+    transform: translateX(-50%);
+    z-index: 5;
+    visibility: visible;
+    opacity: 1;
+    display: block;
+}
+
+.escape {
+    z-index: 100;
+}
+
+.hint {
+    font-size: 12px;
+    color: #8f849f;
+    margin-top: 22px;
+}
+
+.big-emoji {
+    font-size: clamp(52px, 9vw, 82px);
+    display: block;
+    margin: 0 auto 17px;
+    animation: bob 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px #ff6fa655);
+}
+
+@keyframes bob {
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.reveal-title {
+    font: 800 clamp(42px, 8vw, 82px)/.98 'Space Grotesk';
+    letter-spacing: -.07em;
+    margin: 0 0 18px;
+}
+
+.reveal-copy {
+    font-size: clamp(17px, 2.4vw, 22px);
+    line-height: 1.6;
+    color: #e7dff1;
+    max-width: 610px;
+    margin: 0 auto;
+}
+
+.option-title {
+    font: 700 18px 'Space Grotesk';
+    margin: 25px 0;
+    color: #ffd4e8;
+}
+
+/* Final reveal */
+
+.final-line {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: reveal .7s ease forwards;
+}
+
+.final-line.delay {
+    animation-delay: 1.5s;
+}
+
+.final-line.last {
+    animation-delay: 3s;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.final-roast {
+    font: 800 clamp(30px, 6vw, 60px)/1.1 'Space Grotesk';
+    letter-spacing: -.055em;
+    margin-top: 28px;
+    background: linear-gradient(90deg, #ff80b8, #ffcf8c, #bba2ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.replay {
+    margin-top: 34px;
+    opacity: 0;
+    animation: reveal .7s ease 4.2s forwards;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    z-index: 30;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translate(var(--x), 110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:600px) {
+
+    .topbar {
+        padding: 16px;
+    }
+
+    main {
+        padding: 85px 16px 25px;
+    }
+
+    .card {
+        border-radius: 24px;
+        padding: 28px 19px;
+    }
+
+    .btn {
+        min-width: 115px;
+        padding: 15px 20px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .option-buttons {
+        height: 190px;
+    }
+
+    .option-buttons .btn {
+        min-width: 0;
+        width: max-content;
+        max-width: calc(100% - 16px);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<div class="aurora two"></div>
+<div id="particles"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">❤️</div>
+        FRIENDSHIP.EXE
+    </div>
+
+    <button class="sound" id="soundButton" onclick="toggleSound()">
+        🔊 Sound ON
+    </button>
+</header>
+
+<main>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+    <div class="eyebrow">
+        <span class="dot"></span>
+        FRIENDSHIP ELIGIBILITY TEST
+    </div>
+
+    <h1 class="gradient">
+        Do You Deserve My Friendship?
+    </h1>
+
+    <div class="card">
+
+        <p class="question">
+            Do you really think that your face deserves a true friendship?
+        </p>
+
+        <div class="buttons">
+
+            <button class="btn primary" id="yes1">
+                YES
+            </button>
+
+            <button class="btn secondary" onclick="nextScreen(2)">
+                NO
+            </button>
+
+        </div>
+
+        <p class="hint">
+            Choose wisely. Your future depends on this. 💀
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+    <div class="eyebrow">
+        <span class="dot"></span>
+        BRUTAL HONESTY MODE
+    </div>
+
+    <span class="big-emoji">😂</span>
+
+    <h1 class="gradient">
+        YES! YOU THINK RIGHT! 😂
+    </h1>
+
+    <div class="card">
+
+        <p class="question">
+            Your face doesn't deserve true friendship... So now tell me, am I a good-hearted person?
+        </p>
+
+        <div class="buttons">
+
+            <button class="btn primary" onclick="nextScreen(3)">
+                YES
+            </button>
+
+            <button class="btn secondary" id="no2">
+                NO
+            </button>
+
+        </div>
+
+        <p class="hint">
+            Careful! One wrong answer and you're finished. 👀
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+    <div class="eyebrow">
+        <span class="dot"></span>
+        FRIENDSHIP UNLOCKED
+    </div>
+
+    <span class="big-emoji">🤣❤️</span>
+
+    <h1 class="reveal-title gradient">
+        YES! YOU'RE RIGHT! ❤️
+    </h1>
+
+    <p class="reveal-copy">
+        That's why I made your undeserving face deserve a true friendship with me. 😂
+    </p>
+
+    <div class="card">
+
+        <p class="option-title">
+            Now select an option...
+        </p>
+
+        <div class="option-buttons" id="optionArena">
+
+            <button
+                class="btn primary"
+                id="likeButton"
+                onclick="nextScreen(4)"
+            >
+                Aww, I really like you ❤️
+            </button>
+
+            <button
+                class="btn secondary"
+                id="no3"
+            >
+                You are talking too much 🙄
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+    <div class="eyebrow">
+        <span class="dot"></span>
+        FINAL VERDICT
+    </div>
+
+    <span class="big-emoji">🥹❤️</span>
+
+    <h1 class="reveal-title gradient final-line">
+        GOOD! ❤️
+    </h1>
+
+    <p class="reveal-copy final-line delay">
+        I too really like you...
+    </p>
+
+    <div class="final-roast final-line last">
+        NOW RESPECTFULLY,<br>
+        FUCK OFF! 😂🖕
+    </div>
+
+    <button class="btn primary replay" onclick="replay()">
+        Replay This Nonsense 😂
+    </button>
+
+</section>
+
+</main>
+
+<script>
+
+/* =========================
+   SOUND EFFECTS
+========================= */
+
+let soundEnabled = true;
+let audioContext;
+
+function playSound(frequency = 500, duration = 0.12) {
+
+    if (!soundEnabled) return;
+
+    try {
+
+        audioContext ??= new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            audioContext.currentTime
+        );
+
+        gain.gain.setValueAtTime(
+            0.08,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
+}
+
+function toggleSound() {
+
+    soundEnabled = !soundEnabled;
+
+    document.getElementById("soundButton").textContent =
+        soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+    if (soundEnabled) playSound(700);
+}
+
+
+/* =========================
+   SCREEN NAVIGATION
+========================= */
+
+let currentScreen = 1;
+
+function nextScreen(number) {
+
+    playSound(650, 0.18);
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    currentScreen = number;
+
+    const target = document.getElementById("screen" + number);
+
+    target.classList.remove("active");
+
+    void target.offsetWidth;
+
+    target.classList.add("active");
+
+    if (number === 3) {
+        resetThirdButton();
+        createConfetti(90);
+    }
+
+    if (number === 4) {
+        createConfetti(180);
+    }
+}
+
+
+/* =========================
+   THIRD SCREEN BUTTON RESET
+========================= */
+
+function resetThirdButton() {
+
+    const button = document.getElementById("no3");
+
+    button.style.position = "absolute";
+    button.style.left = "50%";
+    button.style.top = "95px";
+    button.style.transform = "translateX(-50%)";
+    button.style.visibility = "visible";
+    button.style.opacity = "1";
+    button.style.display = "block";
+}
+
+
+/* =========================
+   ESCAPING BUTTON ENGINE
+========================= */
+
+function makeButtonEscape(buttonId) {
+
+    const button = document.getElementById(buttonId);
+
+    let lastMove = 0;
+
+    function moveButton() {
+
+        if (buttonId === "yes1" && currentScreen !== 1) return;
+        if (buttonId === "no2" && currentScreen !== 2) return;
+        if (buttonId === "no3" && currentScreen !== 3) return;
+
+        const now = Date.now();
+
+        if (now - lastMove < 120) return;
+
+        lastMove = now;
+
+        const arena = button.parentElement;
+        const arenaRect = arena.getBoundingClientRect();
+
+        const buttonRect = button.getBoundingClientRect();
+
+        const padding = 8;
+
+        const maxX = Math.max(
+            padding,
+            arenaRect.width - buttonRect.width - padding
+        );
+
+        const maxY = Math.max(
+            padding,
+            arenaRect.height - buttonRect.height - padding
+        );
+
+        let x;
+        let y;
+
+        let attempts = 0;
+
+        do {
+
+            x = padding + Math.random() * Math.max(0, maxX - padding);
+            y = padding + Math.random() * Math.max(0, maxY - padding);
+
+            attempts++;
+
+        } while (
+            attempts < 20 &&
+            Math.hypot(
+                x - button.offsetLeft,
+                y - button.offsetTop
+            ) < 65
+        );
+
+        // For the third screen, use the dedicated frame.
+        if (buttonId === "no3") {
+
+            button.style.position = "absolute";
+
+            button.style.left = Math.max(
+                padding,
+                Math.min(x, maxX)
+            ) + "px";
+
+            button.style.top = Math.max(
+                padding,
+                Math.min(y, maxY)
+            ) + "px";
+
+            button.style.transform = "none";
+
+            // Never hide or remove this button.
+            button.style.visibility = "visible";
+            button.style.opacity = "1";
+            button.style.display = "block";
+
+        } else {
+
+            // First and second screen buttons stay inside their
+            // original button row.
+            const parent = button.parentElement;
+            const parentWidth = parent.clientWidth;
+            const parentHeight = parent.clientHeight;
+
+            button.style.position = "absolute";
+
+            button.style.left =
+                Math.max(0, Math.random() * Math.max(0, parentWidth - buttonRect.width))
+                + "px";
+
+            button.style.top =
+                Math.max(0, Math.random() * Math.max(0, parentHeight - buttonRect.height))
+                + "px";
+
+            button.style.transform = "none";
+        }
+
+        playSound(850 + Math.random() * 250, 0.08);
+    }
+
+
+    // Desktop hover.
+    button.addEventListener("pointerenter", event => {
+
+        if (event.pointerType === "mouse") {
+            moveButton();
+        }
+
+    });
+
+
+    // Mobile touch.
+    button.addEventListener("touchstart", event => {
+
+        event.preventDefault();
+        moveButton();
+
+    }, { passive: false });
+
+
+    // Prevent pointer clicking.
+    button.addEventListener("pointerdown", event => {
+
+        event.preventDefault();
+        moveButton();
+
+    });
+
+
+    // Prevent every click attempt.
+    button.addEventListener("click", event => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        moveButton();
+
+    });
+
+
+    // Escape when the cursor approaches.
+    document.addEventListener("pointermove", event => {
+
+        if (event.pointerType !== "mouse") return;
+
+        if (buttonId === "yes1" && currentScreen !== 1) return;
+        if (buttonId === "no2" && currentScreen !== 2) return;
+        if (buttonId === "no3" && currentScreen !== 3) return;
+
+        const rect = button.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const distance = Math.hypot(
+            event.clientX - centerX,
+            event.clientY - centerY
+        );
+
+        if (distance < 100) {
+            moveButton();
+        }
+
+    });
+
+
+    // Ensure third-screen button stays inside its frame after resize.
+    window.addEventListener("resize", () => {
+
+        if (buttonId !== "no3") return;
+
+        const parent = button.parentElement;
+        const parentRect = parent.getBoundingClientRect();
+        const rect = button.getBoundingClientRect();
+
+        const x = Math.max(
+            8,
+            Math.min(
+                button.offsetLeft,
+                parentRect.width - rect.width - 8
+            )
+        );
+
+        const y = Math.max(
+            8,
+            Math.min(
+                button.offsetTop,
+                parentRect.height - rect.height - 8
+            )
+        );
+
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+
+        button.style.visibility = "visible";
+        button.style.opacity = "1";
+    });
+
+}
+
+
+/* INITIALIZE ESCAPING BUTTONS */
+
+makeButtonEscape("yes1");
+makeButtonEscape("no2");
+makeButtonEscape("no3");
+
+
+/* =========================
+   FLOATING PARTICLES
+========================= */
+
+const particleContainer = document.getElementById("particles");
+
+const symbols = [
+    "❤️",
+    "✨",
+    "💖",
+    "⭐",
+    "💕",
+    "✦",
+    "😂"
+];
+
+function createParticle() {
+
+    const particle = document.createElement("span");
+
+    particle.className = "floaty";
+
+    particle.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.fontSize =
+        (12 + Math.random() * 22) + "px";
+
+    particle.style.color =
+        Math.random() > 0.5 ? "#ff80bb" : "#c7a8ff";
+
+    particle.style.animationDuration =
+        (7 + Math.random() * 9) + "s";
+
+    particle.style.setProperty(
+        "--drift",
+        (Math.random() * 180 - 90) + "px"
+    );
+
+    particleContainer.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 17000);
+}
+
+setInterval(createParticle, 450);
+
+
+/* =========================
+   SPARKLES
+========================= */
+
+function createSparkle(x, y) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.textContent = "✨";
+
+    sparkle.style.position = "fixed";
+    sparkle.style.left = x + "px";
+    sparkle.style.top = y + "px";
+    sparkle.style.pointerEvents = "none";
+    sparkle.style.zIndex = "150";
+    sparkle.style.fontSize = "23px";
+    sparkle.style.animation = "screenIn .4s ease reverse";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 450);
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function createConfetti(amount = 100) {
+
+    const colors = [
+        "#ff6fae",
+        "#a88bff",
+        "#78e7ff",
+        "#ffe18b",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.setProperty(
+            "--x",
+            (Math.random() * 350 - 175) + "px"
+        );
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5500);
+    }
+}
+
+
+/* =========================
+   REPLAY
+========================= */
+
+function replay() {
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
